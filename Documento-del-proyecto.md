@@ -22,11 +22,11 @@ El documento del proyecto tendrá (al menos) que sintetizar los siguientes apart
 
 Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Incremento |
 ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |  ------------- | 
-[González García, Fernando] (https://github.com/fergongar1) | HH | XX | YY | ZZ | II | Descripción breve 
-[León Gómez, Adriana] (https://github.com/adrleogom) | HH | XX | YY | ZZ | II | Descripción breve 
-[Romero Costa, Iván] (https://github.com/ivaromcos-us) | HH | XX | YY | ZZ | II | Descripción breve 
-[Ruiz-Henestrosa Ruiz, Jorge Luis] (https://github.com/jorruirui1) | HH | XX | YY | ZZ | II | Descripción breve 
-[Sanabria Cabeza, Alejandro] (https://github.com/alesancab1) | HH | XX | YY | ZZ | II | Descripción breve 
+[González García, Fernando](https://github.com/fergongar1) | HH | XX | YY | ZZ | II | Descripción breve 
+[León Gómez, Adriana](https://github.com/adrleogom) | HH | XX | YY | ZZ | II | Descripción breve 
+[Romero Costa, Iván](https://github.com/ivaromcos-us) | HH | XX | YY | ZZ | II | Descripción breve 
+[Ruiz-Henestrosa Ruiz, Jorge Luis](https://github.com/jorruirui1) | HH | XX | YY | ZZ | II | Descripción breve 
+[Sanabria Cabeza, Alejandro](https://github.com/alesancab1) | HH | XX | YY | ZZ | II | Descripción breve 
 **TOTAL** | tHH  | tXX | tYY | tZZ | tII | Descripción breve 
 
 La tabla contiene la información de cada miembro del proyecto y el total de la siguiente forma: 

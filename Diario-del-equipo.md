@@ -21,13 +21,21 @@
 ## ACTA 2021-01
 * Asistentes: Adriana León Gómez, Alejandro Sanabria Cabeza, Fernando Gonzalez García, Jorge Ruiz-Henestrosa Ruiz, Iván Romero Costa
 * Acuerdos tomados:
-  * Acuerdo 2021-01-01: redacción del acuerdo
-  * ..
-  * Acuerdo 2021-01-NN: redacción del acuerdo
+  * Acuerdo 2021-01-01: Decisión de funcionalidades a implementar
+  * Acuerdo 2021-01-02: Módulos a desarrollar
+
 
 ## ACTA 2021-02
-* Asistentes: Adriana León Gómez, Alejandro Sanabria Cabeza, Fernando Gonzalez García, Jorge Ruiz-Henestrosa Ruiz, Iván Romero Costa
+* Asistentes: Alejandro Sanabria Cabeza, Raul Parrado Gordón, Francisco Javier Rodríguez Elena
 * Acuerdos tomados:
-  * Acuerdo 2021-02-01: redacción del acuerdo
-  * ..
-  * Acuerdo 2021-02-NN: redacción del acuerdo
+  * Acuerdo 2021-02-01: Estrategia de ramas
+  * Acuerdo 2021-02-02: Creación de los repositorios
+  * Acuerdo 2021-02-03: Etiquetado de issues
+
+
+
+## ACTA 2021-03
+* Asistentes: Siamion Danko, Servando Figueroa Gómez, Luis Pardo López, Javier Ramos Arrondo, Francisco Javier Rodríguez Elena, Adriana León Gómez, Alejandro Sanabria Cabeza, Fernando Gonzalez García, Jorge Ruiz-Henestrosa Ruiz, Iván Romero Costa, María García Cáceres, Jesús Roldán Cadena, Raúl Parrado Gordón, Lucía Torres Gómez, Pablo Gutiérrez Ceballos
+* Acuerdos tomados:
+  * Acuerdo 2021-03-01: Estrategia de issues
+  * Acuerdo 2021-03-02: Integración entre los equipos 

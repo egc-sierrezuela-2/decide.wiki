@@ -4,11 +4,11 @@
 * Asignatura: Evolución y gestión de la Configuración.
 
 ## Miembros del grupo
-* [González García, Fernando] (https://github.com/fergongar1)
-* [León Gómez, Adriana] (https://github.com/adrleogom)
-* [Romero Costa, Iván] (https://github.com/ivaromcos-us)
-* [Ruiz-Henestrosa Ruiz, Jorge Luis] (https://github.com/jorruirui1)
-* [Sanabria Cabeza, Alejandro] (https://github.com/alesancab1)
+* [González García, Fernando](https://github.com/fergongar1)
+* [León Gómez, Adriana](https://github.com/adrleogom)
+* [Romero Costa, Iván](https://github.com/ivaromcos-us)
+* [Ruiz-Henestrosa Ruiz, Jorge Luis](https://github.com/jorruirui1)
+* [Sanabria Cabeza, Alejandro](https://github.com/alesancab1)
 
 # Resumen de total de reuniones empleadas en el equipo
 * Total de reuniones: 2

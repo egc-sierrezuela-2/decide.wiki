@@ -11,11 +11,11 @@
 * [Sanabria Cabeza, Alejandro](https://github.com/alesancab1)
 
 # Resumen de total de reuniones empleadas en el equipo
-* Total de reuniones: 2
+* Total de reuniones: 4
 * Total de reuniones presenciales: 0
-* Total de reuniones virtuales: 2
+* Total de reuniones virtuales: 4
 * Total de tiempo empleado en reuniones presenciales: 0
-* Total de tiempo empleado en reuniones virtuales: 0
+* Total de tiempo empleado en reuniones virtuales: 7:00 h
 
 # Actas de acuerdos de las reuniones en las que se tomaron decisiones importantes
 ## ACTA 2021-01

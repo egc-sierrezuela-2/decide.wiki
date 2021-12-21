@@ -14,4 +14,4 @@
 
 ## Enlaces de interés:
 * [repositorio de código](https://github.com/egc-sierrezuela-2/decide) 
-* [sistema desplegado](https://loquesea.com.es) 
+* [sistema desplegado](https://egc-sierrezuela-2.herokuapp.com/) 

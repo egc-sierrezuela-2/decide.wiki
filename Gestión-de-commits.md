@@ -26,7 +26,6 @@ Store-03: Panel de control
 
 Implementación incompleta del panel de control, falta conseguir los atributos IP y región y mostrarlo todo en el panel
 # 
-# 
 **Ejemplo de commit 2:**
 
 Despliegue en heroku

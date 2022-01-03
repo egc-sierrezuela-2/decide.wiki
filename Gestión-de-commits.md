@@ -1,11 +1,11 @@
 ###  A continuación, se puede observar de forma esquemática como organizamos nuestros commits:
 
-Esquema del commit:
-"
-[Nombre del módulo]-[Número de issue]: [Título]
+## Esquema del commit:
+## "
+## [Nombre del módulo]-[Número de issue]: [Título]
 
-[Descripción]
-"
+## [Descripción]
+## "
 
 Como se puede observar, la plantilla cuenta con 4 campos a rellenar.
 

@@ -2,3 +2,4 @@
 * [Diario del equipo](Diario-del-Equipo)
 * [Documento del proyecto](Documento-del-proyecto)
 * [Gestión de commits](Gestión-de-commits)
+* [Gestión del código fuente](Gestión-del-código-fuente)

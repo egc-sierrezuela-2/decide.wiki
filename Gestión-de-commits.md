@@ -25,4 +25,7 @@ Store-03: Panel de control
 Implementación incompleta del panel de control, falta conseguir los atributos IP y región y mostrarlo todo en el panel
 
 
+
+
+
 Se evitará el uso de tildes en los commits para evitar cualquier problema que pueda surgir con esos caracteres.

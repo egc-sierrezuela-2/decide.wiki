@@ -1,4 +1,4 @@
-A continuación, se puede observar de forma esquemática como organizamos nuestros commits:
+# A continuación, se puede observar de forma esquemática como organizamos nuestros commits:
 
 Esquema del commit:
 "

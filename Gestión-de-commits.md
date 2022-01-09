@@ -31,4 +31,3 @@ Implementación incompleta del panel de control, falta conseguir los atributos I
 Despliegue en heroku
 
 Se ha terminado la implementación del despliegue en heroku de nuestra aplicación
-# 

@@ -32,8 +32,3 @@ Despliegue en heroku
 
 Se ha terminado la implementación del despliegue en heroku de nuestra aplicación
 # 
-
-
-
-
-Se evitará el uso de tildes en los commits para evitar cualquier problema que pueda surgir con esos caracteres.

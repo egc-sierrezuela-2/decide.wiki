@@ -85,15 +85,205 @@ A continuación se resume brevemente las relaciones entre los distintos módulos
 
 El equipo egc-sierrezuela-2 se ha encargado de realizar incrementos funcionales sobre los módulos de autenticación y almacenamiento, tal y como se detalla en el siguiente apartado.
 
-###3. Incrementos Funcionales
+### 3. Incrementos Funcionales
 
 Como se ha mencionado anteriormente nuestro grupo se ha encargado de los módulos de autenticación y de almacenamiento, para facilitar la descripcion realizaremos una separación entre ambos modulos.
 
-### Almacenamiento
+### Descripción de Autenticación
 
 Entre las funcionalidades de almacenamiento se ha implementado un nuevo registro que cuenta con los atributos: Nombre de Usuario, Correo, Contraseña, Edad y Sexo. Estos campos permitiran luego que podamos hacer diferentes filtraciones de los usuarios, además, existe otro atributo que se genera de forma automática llamado Ip que localiza la dirección IP del dispositivo y localizarla asi en una región especifica.
 
+Código de Login:
+
+```class LoginView(View):
+    def get(get, request):
+        if(request.user.is_authenticated):
+            return HttpResponse('Debe ingresar como usuario anonimo',status=403)
+        form = AuthenticationForm()
+        params = {'form':form}
+        return render(request,'login.html',params)
+
+    def post(self, request):
+        form = AuthenticationForm(request.POST)
+        usuario = request.POST['username']
+        pwd = request.POST['password']
+        acceso = authenticate(username=usuario,password=pwd)
+        if acceso is None:
+            params = {'form':form, 'message':'Usuario o contraseña incorrectas.'}
+            return render(request,'login.html',params)
+        if not acceso.is_active:
+            params = {'form':form, 'message':'Usuario no activo.'}
+            return render(request,'login.html',params)
+        login(request,acceso)
+        return redirect('/authentication/login-success')
+```
+
+Para el registro hemos usado este método:
+
+```class RegisterView(View):
+    def get(get, request):
+        if(request.user.is_authenticated):
+            return HttpResponse('Debe ingresar como usuario anonimo',status=403)
+        form = RegisterForm()
+        params = {'form':form}
+        return render(request,'register.html',params)
+
+    def post(self, request):
+        form = RegisterForm(request.POST)
+        if not form.is_valid():
+            params = {'form':form}
+            return render(request,'register.html',params)
+        username = form.cleaned_data['username']
+        email = form.cleaned_data['email']
+        pwd = form.cleaned_data['password']
+        sex= form.cleaned_data['sexo']
+        edad= form.cleaned_data['edad']
+        
+        ip, is_routable = get_client_ip(request)
+        if ip is None:
+            ip = "0.0.0.0"   
+        try:
+            response = DbIpCity.get(ip,api_key='free')
+            region = response.country #response.city
+        except:
+            region = "Desconocida"
+        try:
+            user = User(username=username)
+            user.email = email
+            user.set_password(pwd)
+            user.save()
+            persona = Persona(usuario = user, sexo=sex, ip=ip, edad=edad, region=region)
+            persona.save()
+            login(request,user, backend='authentication.backends.EmailOrUsernameModelBackend')
+        except IntegrityError:
+            params = {'form':form, 'message':'Usuario ya existente.'}
+            return render(request,'register.html',params)
+        return redirect('/authentication/login-success')
+```
+
+
+
 Como método alternativo hemos implementado la posibilidad de iniciar sesión mediante distintas redes sociales, específicamente podremos acceder a la web de decide usando nuestra cuenta de GitHub, con nuestra cuenta de Linkedin o con la cuenta de Facebook.
+
+
+
+Puedes iniciar sesión tanto con tu nombre de usuario como con el e-mail asociado a ese usuario además de la aplicación de varias restricciones como no repetir e-mail, forzar a contraseñas fuertes o no repetir nombres de usuario
+
+```class RegisterForm(forms.Form):
+    username = forms.CharField(label='Usuario',widget=forms.TextInput,required=True)
+    email = forms.CharField(label='Email',widget=forms.EmailInput,required=True)
+    password = forms.CharField(label='Contraseña',widget=forms.PasswordInput,required=True)
+    sexo = forms.ChoiceField(choices=sexos, required=True, label="Seleccione su sexo")
+    edad = forms.IntegerField(required=True)
+    
+    
+    
+    def clean(self):
+       email = self.cleaned_data.get('email')
+       if User.objects.filter(email=email).exists():
+            raise ValidationError("Email exists")
+       return self.cleaned_data
+```
+
+
+### Descripción de Almacenamiento
+
+Para el módulo de almacenamiento de votos cifrados hemos implementado un Panel de control general con información en tiempo real por sexo y por IP/región. Se ha realizado de esta manera :
+
+```class PanelView(TemplateView):
+    template_name='panel.html'
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        if(not self.request.user.is_superuser):
+            # return HttpResponse('Debe iniciar sesion como admin',status=403)
+            context['message']='Debe iniciar sesion como admin'
+            return context
+        vid = kwargs.get('voting_id', 0)
+        cens = Census.objects.filter(voting_id=vid)
+        lista = []
+        for i in cens:
+            lista.append(User.objects.get(id=i.voter_id))
+        personas = []
+        for i in lista:
+              personas.append(Persona.objects.get(usuario=i))#funcionara cuando se cree una nueva
+    
+
+        n_hombres = 0
+        n_mujeres = 0
+        n_otros = 0
+
+        for p in personas:
+            if p.sexo == "hombre" or p.sexo == "Hombre":
+                n_hombres+=1
+            elif p.sexo == "mujer" or p.sexo == "Mujer":
+                n_mujeres+=1
+            else:
+                n_otros+=1
+
+        menores = 0
+        jovenes = 0
+        veteranos = 0
+        ancianos = 0
+
+        for p in personas:
+            if p.edad < 18:
+                menores+=1
+            elif p.edad>18 and p.edad<=30:
+                jovenes+=1
+            elif p.edad>30 and p.edad<=70:
+                veteranos+=1
+            elif p.edad>70:
+                ancianos+=1
+
+        pais_europa = ["AD","AL","AT","AX","BA","BE","BG","BY","CH","CZ","DK","DE","EE","ES","FI","FO","FR","GB","GG","GI","GR","HR","HU","IE","IM","IS","IT","JE","LI","LT","LU","LV","MC","MD","ME","MK","MT","NL","NO","PL","PT","RO","RS","RU","SE","SI","SJ","SK","SM","TR","UA","VA"]
+        pais_asia = ["AE","AF","AM","AZ","BD","BH","BN","BT","CC","CN","CX","CY","GE","HK","ID","IL","IN","IO","IQ","IR","JO","JP","KG","KH","KP","KR","KW","KZ","LA","LB","LK","MM","MN","MO","MV","MY","NP","OM","PH","PK","PS","PS","QA","SA","SG","SY","TH","TJ","TL","TM","TW","UZ","VN","YE"]
+        pais_africa = ["AO","BF","BI","BJ","BW","CD","CF","CG","CI","CM","CV","DJ","DZ","EG","EH","ER","ET","GA","GH","GM","GN","GQ","GW","KE","KM","LR","LS","LY","MA","MG","ML","MR","MU","MW","MZ","NA","NE","NG","RE","RW","SC","SD","SH","SL","SN","SO","SS","ST","SZ","TD","TG","TN","TZ","UG","YT","ZA","ZM","ZW"]
+        pais_latam = ["AR","BO","BR","CL","CO","EC","FK","GF","GY","PE","PY","SR","UY","VE"]
+        pais_norteAmerica = ["AG","AI","AW","BB","BL","BM","BQ","BS","BZ","CA","CR","CW","DM","DO","GD","GL","GP","GT","HN","HT","JM","KN","KY","LC","MF","MQ","MS","MX","NI","PA","PM","PR","SV","SX","TC","TT","US","VC","VG","VI"]
+
+        europeos = 0
+        africanos = 0
+        asiaticos = 0
+        latinoamericanos = 0
+        norteamericanos = 0
+
+        for p in personas:
+            if p.region in pais_europa:
+                europeos+=1
+            elif p.region in pais_asia:
+                asiaticos+=1
+            elif p.region in pais_africa:
+                africanos+=1
+            elif p.region in pais_latam:
+                latinoamericanos+=1
+            elif p.region in pais_norteAmerica:
+                norteamericanos+=1
+        
+
+        context['id']=vid
+        context['vot']=lista
+        context['pers']= personas
+        
+        context['n_hombres']=n_hombres
+        context['n_mujeres']=n_mujeres
+        context['n_otros']=n_otros
+
+        context['menores']=menores
+        context['jovenes']=jovenes
+        context['veteranos']=veteranos
+        context['ancianos']=ancianos
+
+        context['europeos']=europeos 
+        context['africanos']=africanos 
+        context['asiaticos']=asiaticos 
+        context['latinoamericanos']=latinoamericanos 
+        context['norteamericanos']=norteamericanos 
+
+        return context
+```
+### Descripción de Diseño
+
+Además como complemento extra fuera de los módulos se ha realizado un rediseño de la página de inicio con botones que facilitan la navegación entre las distintas funcionalidades implementadas de varios módulos, además se ha implementado una barra de navegación para facilitar el inicio de sesión, registro, acceso a la API y acceso al panel de administración.
 
 
 
@@ -106,23 +296,24 @@ Para la gestión de este proyecto hemos hecho uso de la herramienta GitHub con l
 
 Dentro del repositorio de nuestro subgrupo el desarrollo ha estado condicionado según las normas que estipulamos para las distintas etapas del proyecto, estas son:
 
-**Creación de incidencias**
+### Creación de incidencias
 
 La primera fase de la organización del proyecto ha sido la creación de issues de GitHub mediante un tablero Kanban clásico que consta de 4 columnas.
 La primera es donde creamos inicialmente las tareas llamada ToDo, una vez que estas tareas hayan comenzado a realizarse se pasarán a la columna In Progress, hecho el commit de esa tarea, en principio finalizada, pasara al estado in Review donde otro compañero del grupo deberá revisar el commit y validarlo tal y como explicaremos más adelante. Tras todo esto si la issue ha sido correctamente validada podremos cerrarla y moverla finalmente a la columna de Done donde cerraremos la issue y la daremos por finalizada.
 
 Además las issues estarán correctamente etiquetadas que nos ayudara a tener una pauta mas visual de algunas de las características de las incidencias como ejemplos de etiquetas tenemos las de "type" que nos indican si la issue es interna o extern, "functionality","bug","documentation" o "test" que nos indican la naturaleza de la issue o "priority" que nos muestra la urgencia de resolver la issue.
 
-**Desarrollo**
+### Desarrollo
 
 Tras haber creado una incidencia esta se asignara a un miembro del equipo o a varios de ellos para que estos la realicen, para realizar la issue lo primero que haremos será crear una nueva rama con un nombre adecuado según la nomenclatura acordada que se componga de la naturaleza de la issue, el módulo al que pertenece y el número de issue al que se asocia. Tras crear la rama comenzará el desarrollo, para las tareas más complicadas asociadas a varios miembros hemos usado técnicas de Pair Programming que nos han facilitado la realización de las tareas más complicadas.
 Una vez terminado el desarrollo y se haya comprobado la inexistencia de errores se realizará un commit cuyo nombre y contenido se adecuara a la plantilla descrita en el documento de Gestión de Commits, una vez realizado el commit este debe ser revisado por otro miembro del equipo dando paso a la fase de testeo.
 
-**Testeo**
+### Testeo
 
 En la fase de testeo un integrante del grupo probará el commit implementado y se asegurará de que no se encuentren fallos en la web o en caso de que sea un test que los test se ejecuten correctamente y la salida sea la esperada. Una vez testeado y comprobado el usuario a cargo de la revisión del commit podrá aceptarlo o rechazarlo, en ambos casos la issue se moverá de fase bien a In Progress si se rechaza el commit, o si por el contrario se acepta la revisión podremos cerrar la issue para colocarla en Done y darla por finalizada.
 
-**Integración**
+### Integración
+
 Como última fase del desarrollo realizamos integración, esta es la fase más complicada y la que más conflictos genera para realizarla hemos contactado mediante la herramienta de comunicación Discord y hemos resuelto los conflictos originados en una reunión con miembros de ambos subgrupos estas tareas de integración se trataran de igual forma que las issues corrientes y pasaran por los mismos procesos de desarrollo y testeo para poder darlas por finalizadas.
  
 
@@ -143,7 +334,103 @@ Tras esto hemos configurado el entorno virtual según las indicaciones dadas en 
 Por último para realizar los test de navegación hemos hecho uso del framework de Selenium para simular los movimientos que harían usuarios reales en nuestra aplicación.
 
 ### Ejercicio de propuesta de cambio
-se presentará un ejercicio con una propuesta concreta de cambio en la que a partir de un cambio que se requiera, se expliquen paso por paso (incluyendo comandos y uso de herramientas) lo que hay que hacer para realizar dicho cambio. Debe ser un ejercicio ilustrativo de todo el proceso de evolución y gestión de la configuración del proyecto. 
+
+El ejercicio de propuesta de cambio que vamos a presentar es modificar el módulo autenticación para tener un login y un register personalizado y prescindir del login y register que venian por defecto en decide y que utiliza una API.
+El equipo sierrezuela 1 deberá integrarse con este login para las funcionalidades de cabina y posteriormente que estos se integren a su vez con el grupo 2 para las funcionalidades de voting. La implementación de esta funcionalidad se realizaria de esta forma:
+
+```class RegisterView(View):
+    def get(get, request):
+        if(request.user.is_authenticated):
+            return HttpResponse('Debe ingresar como usuario anonimo',status=403)
+        form = RegisterForm()
+        params = {'form':form}
+        return render(request,'register.html',params)
+
+    def post(self, request):
+        form = RegisterForm(request.POST)
+        if not form.is_valid():
+            params = {'form':form}
+            return render(request,'register.html',params)
+        username = form.cleaned_data['username']
+        email = form.cleaned_data['email']
+        pwd = form.cleaned_data['password']
+        sex= form.cleaned_data['sexo']
+        edad= form.cleaned_data['edad']
+        
+        ip, is_routable = get_client_ip(request)
+        if ip is None:
+            ip = "0.0.0.0"   
+        try:
+            response = DbIpCity.get(ip,api_key='free')
+            region = response.country #response.city
+        except:
+            region = "Desconocida"
+        try:
+            user = User(username=username)
+            user.email = email
+            user.set_password(pwd)
+            user.save()
+            persona = Persona(usuario = user, sexo=sex, ip=ip, edad=edad, region=region)
+            persona.save()
+            login(request,user, backend='authentication.backends.EmailOrUsernameModelBackend')
+        except IntegrityError:
+            params = {'form':form, 'message':'Usuario ya existente.'}
+            return render(request,'register.html',params)
+        return redirect('/authentication/login-success')
+```
+
+```class LoginView(View):
+
+    def get(get, request):
+        print(request.user)
+        if(request.user.is_authenticated):
+            return HttpResponse('Debe ingresar como usuario anonimo',status=403)
+        form = AuthenticationForm()
+        params = {'form':form}
+        return render(request,'login.html',params)
+
+    def post(self, request):
+        form = AuthenticationForm(request.POST)
+        usuario = request.POST['username']
+        pwd = request.POST['password']
+        acceso = autenticacion(request,username=usuario,password=pwd)
+        params = {'form':form, 'message':'Usuario o contraseña incorrectas.'}
+        '''if acceso[1] is None:
+            params = {'form':form, 'message':'Usuario o contraseña incorrectas.'}
+            return render(request,'login.html',params)
+        if not acceso[1].is_active:
+            params = {'form':form, 'message':'Usuario no activo.'}
+            return render(request,'login.html',params)
+        login(request,acceso[1])'''
+        if acceso[1] is not None:
+            usuario = User.objects.all().filter(id=acceso[1])[0]
+            if acceso[0]:
+                login(request, usuario,backend='django.contrib.auth.backends.ModelBackend')
+                print(request.user)
+                return render(request,'successful_login.html')
+        return render(request,'login.html',params)
+```
+```
+from django.urls import include, path
+from rest_framework.authtoken.views import obtain_auth_token
+from django.contrib.auth import views as auth_views
+
+from .views import GetUserViewAPI, LogoutViewAPI, RegisterViewAPI, RegisterView, LoginView, SuccessView
+
+
+urlpatterns = [
+    path('login/', obtain_auth_token),
+    path('logout/', LogoutViewAPI.as_view()),
+    path('getuser/', GetUserViewAPI.as_view()),
+    path('register/', RegisterViewAPI.as_view()),
+    path('register-alt/', RegisterView.as_view()),
+    path('login-alt/', LoginView.as_view(),name="login"),
+    path("logout-alt/", auth_views.LogoutView.as_view(), name="logout"),
+    path('login-success/', SuccessView.as_view(),name="login-success"),
+```
+Como podemos observar, el login y register a secas se refieren a los de la api, en nuestro caso como cambio hemos metido los de login-alt, logout-alt y register-alt para que ahora esos sean nuestras formas de autenticarse (ahí vendrá la autenticación con email y redes sociales también)
+
+De esta forma unificaríamos todas las funcionalidades con un solo inicio de sesión que ofreceria todos los parámetros que solicitan las funcionalidades de la página como el token requerido por el grupo 1 para realizar un tally o los datos de usuario necesarios para la filtración de usuarios.
 
 ### Conclusiones y trabajo futuro
 Nuestro grupo ha completado correctamente los objetivos planeados para el desarrollo del proyecto y se encuentra complacido, de manera general, con el trabajo realizado y los resultados obtenidos. Nos gustaría destacar tanto el proceso de gestión de incidencias como el proceso de gestión del código fuente, ya que estos han sido claves para conseguir los objetivos propuestos.

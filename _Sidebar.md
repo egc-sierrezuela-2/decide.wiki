@@ -3,3 +3,4 @@
 * [Documento del proyecto](Documento-del-proyecto)
 * [Gestión de commits](Gestión-de-commits)
 * [Gestión del código fuente](Gestión-del-código-fuente)
+* [Gestión de incidencias](Gestión-de-incidencias)

@@ -272,8 +272,6 @@ Para el módulo de almacenamiento de votos cifrados hemos implementado un Panel 
 Además como complemento extra fuera de los módulos se ha realizado un rediseño de la página de inicio con botones que facilitan la navegación entre las distintas funcionalidades implementadas de varios módulos, además se ha implementado una barra de navegación para facilitar el inicio de sesión, registro, acceso a la API y acceso al panel de administración.
 
 
-
-
 ## Visión global del proceso de desarrollo
 
 Debe dar una visión general del proceso que ha seguido enlazándolo con las herramientas que ha utilizado. Ponga un ejemplo de un cambio que se proponga al sistema y cómo abordaría todo el ciclo hasta tener ese cambio en producción. Los detalles de cómo hacer el cambio vendrán en el apartado correspondiente. 

@@ -1,4 +1,3 @@
-# Gestión del código fuente
 A continuación, se explica como nuestro grupo gestionará el código fuente del proyecto:
 
 - Se llevará a cabo haciendo uso de git, a través de la herramienta Github. 

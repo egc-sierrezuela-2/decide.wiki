@@ -22,12 +22,12 @@ El documento del proyecto tendrá (al menos) que sintetizar los siguientes apart
 
 Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Incremento |
 ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |  ------------- | 
-[González García, Fernando](https://github.com/fergongar1) | HH | XX | YY | 14 | 06 | Panel de control general con información en tiempo real por sexo y por IP/región, Registro de usuarios. Formulario de registro que crea nuevos usuarios, Autenticación por email, Autenticación mediante redes sociales, Validación email único en registro
-[León Gómez, Adriana](https://github.com/adrleogom) | HH | XX | YY | 09 | 08 | Panel de control general con información en tiempo real por sexo y por IP/región, Registro de usuarios. Formulario de registro que crea nuevos usuarios, Autenticación mediante redes sociales 
-[Romero Costa, Iván](https://github.com/ivaromcos-us) | HH | XX | YY | 13 | 06 | Registro de usuarios. Formulario de registro que crea nuevos usuarios, Autenticación por email 
-[Ruiz-Henestrosa Ruiz, Jorge Luis](https://github.com/jorruirui1) | HH | XX | YY | 15 | 08 | Página de inicio, Validación email único en registro, Registro de usuarios. Formulario de registro que crea nuevos usuarios
-[Sanabria Cabeza, Alejandro](https://github.com/alesancab1) | HH | XX | YY | 15 | 09 | Validación email único en registro, Panel de control general con información en tiempo real por sexo y por IP/región, Registro de usuarios. Formulario de registro que crea nuevos usuarios
-**TOTAL** | tHH  | tXX | tYY | 49 | 16 | Página de inicio, Panel de control general con información en tiempo real por sexo y por IP/región, Registro de usuarios. Formulario de registro que crea nuevos usuarios, Autenticación mediante redes sociales, Autenticación por email, Validación email único en registro,  
+[González García, Fernando](https://github.com/fergongar1) | HH | 08 | 346 | 14 | 06 | Panel de control general con información en tiempo real por sexo y por IP/región, Registro de usuarios. Formulario de registro que crea nuevos usuarios, Autenticación por email, Autenticación mediante redes sociales, Validación email único en registro
+[León Gómez, Adriana](https://github.com/adrleogom) | HH | 28 | 488 | 09 | 08 | Panel de control general con información en tiempo real por sexo y por IP/región, Registro de usuarios. Formulario de registro que crea nuevos usuarios, Autenticación mediante redes sociales 
+[Romero Costa, Iván](https://github.com/ivaromcos-us) | HH | 04 | 157 | 13 | 06 | Registro de usuarios. Formulario de registro que crea nuevos usuarios, Autenticación por email 
+[Ruiz-Henestrosa Ruiz, Jorge Luis](https://github.com/jorruirui1) | HH | 07 | 355 | 15 | 08 | Página de inicio, Validación email único en registro, Registro de usuarios. Formulario de registro que crea nuevos usuarios
+[Sanabria Cabeza, Alejandro](https://github.com/alesancab1) | HH | 14 | 419 | 15 | 09 | Validación email único en registro, Panel de control general con información en tiempo real por sexo y por IP/región, Registro de usuarios. Formulario de registro que crea nuevos usuarios
+**TOTAL** | tHH  | 61 | 1765 | 49 | 16 | Página de inicio, Panel de control general con información en tiempo real por sexo y por IP/región, Registro de usuarios. Formulario de registro que crea nuevos usuarios, Autenticación mediante redes sociales, Autenticación por email, Validación email único en registro,  
 
 La tabla contiene la información de cada miembro del proyecto y el total de la siguiente forma: 
   * Commits: solo contar los commits hechos por miembros del equipo, no lo commits previos

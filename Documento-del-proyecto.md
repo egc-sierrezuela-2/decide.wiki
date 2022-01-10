@@ -20,6 +20,13 @@ El documento del proyecto tendrá (al menos) que sintetizar los siguientes apart
 
 (_debe dejar enlaces a evidencias que permitan de una forma sencilla analizar estos indicadores, con gráficas y/o con enlaces_)
 
+## Nombre del proyecto: decide-part-sierrezuela-2
+* Grupo de clase: 2
+* Curso: 4º Ingeniería de Software
+* Curso escolar: 2021/2022
+* Asignatura: Evolución y gestión de la configuración
+
+
 Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Incremento |
 ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |  ------------- | 
 [González García, Fernando](https://github.com/fergongar1) | 75 | [08](https://github.com/egc-sierrezuela/decide/graphs/contributors) | [346](https://github.com/egc-sierrezuela/decide/graphs/contributors) | [14](https://github.com/egc-sierrezuela-2/decide/projects) | [06](https://github.com/egc-sierrezuela-2/decide/projects) | Panel de control general con información en tiempo real por sexo y por IP/región, Registro de usuarios. Formulario de registro que crea nuevos usuarios, Autenticación por email, Autenticación mediante redes sociales, Validación email único en registro

@@ -15,3 +15,4 @@
 ## Enlaces de interés:
 * [repositorio de código](https://github.com/egc-sierrezuela-2/decide) 
 * [sistema desplegado](https://egc-sierrezuela-2.herokuapp.com/) 
+* [repositorio general](https://github.com/egc-sierrezuela/decide)

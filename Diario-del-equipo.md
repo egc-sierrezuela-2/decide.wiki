@@ -12,11 +12,11 @@
 * [Sanabria Cabeza, Alejandro](https://github.com/alesancab1)
 
 # Resumen de total de reuniones empleadas en el equipo
-* Total de reuniones: 11
+* Total de reuniones: 10
 * Total de reuniones presenciales: 0
-* Total de reuniones virtuales: 11
+* Total de reuniones virtuales: 10
 * Total de tiempo empleado en reuniones presenciales: 0
-* Total de tiempo empleado en reuniones virtuales: 11:30 h
+* Total de tiempo empleado en reuniones virtuales: 10:30 h
 
 # Actas de acuerdos de las reuniones en las que se tomaron decisiones importantes
 ## ACTA 2021-01
@@ -30,17 +30,16 @@
 
 
 ## ACTA 2021-02
-* Asistentes: Alejandro Sanabria Cabeza, Raúl Parrado Gordón, Francisco Javier Rodríguez Elena
+* Asistentes: Adriana León Gómez, Alejandro Sanabria Cabeza, Fernando González García, Jorge Ruiz-Henestrosa Ruiz, Iván Romero Costa
 * Acuerdos tomados:
   * Acuerdo 2021-02-01: Estrategia de ramas
   * Acuerdo 2021-02-02: Creación de los repositorios
   * Acuerdo 2021-02-03: Etiquetado de issues
 
 ## ACTA 2021-03
-* Asistentes: Siamion Danko, Servando Figueroa Gómez, Luis Pardo López, Javier Ramos Arrondo, Francisco Javier Rodríguez Elena, Adriana León Gómez, Alejandro Sanabria Cabeza, Fernando González García, Jorge Ruiz-Henestrosa Ruiz, Iván Romero Costa, María García Cáceres, Jesús Roldán Cadena, Raúl Parrado Gordón, Lucía Torres Gómez
+* Asistentes: Adriana León Gómez, Alejandro Sanabria Cabeza, Fernando González García, Jorge Ruiz-Henestrosa Ruiz, Iván Romero Costa
 * Acuerdos tomados:
   * Acuerdo 2021-03-01: Estrategia de issues
-  * Acuerdo 2021-03-02: Integración entre los equipos 
 
 ## ACTA 2021-04
 * Asistentes: Adriana León Gómez, Alejandro Sanabria Cabeza, Fernando González García, Jorge Ruiz-Henestrosa Ruiz, Iván Romero Costa
@@ -67,14 +66,13 @@
   * Acuerdo 2021-07-01: Añadida funcionalidad en el módulo de autenticación (email único en registro)
 
 ## ACTA 2022-01
-* Asistentes: Adriana León Gómez, Alejandro Sanabria Cabeza, Fernando González García, Jorge Ruiz-Henestrosa Ruiz, Iván Romero Costa, María García Cáceres, Jesús Roldán Cadena, Raúl Parrado Gordón, Lucía Torres Gómez
+* Asistentes: Adriana León Gómez, Alejandro Sanabria Cabeza, Fernando González García, Jorge Ruiz-Henestrosa Ruiz, Iván Romero Costa
 * Acuerdos tomados:
-  * Acuerdo 2022-01-01: Integración de sierrezuela-2 con sierrezuela-3. Integración de los módulos autenticación, censo, voting y almacenamiento
+  * Acuerdo 2022-01-01: Preparación para la integración con sierrezuela-3
 
 ## ACTA 2022-02
-* Asistentes: Siamion Danko, Servando Figueroa Gómez, Luis Pardo López, Javier Ramos Arrondo, Francisco Javier Rodríguez Elena, Adriana León Gómez, Alejandro Sanabria Cabeza, Fernando González García, Jorge Ruiz-Henestrosa Ruiz, Iván Romero Costa
-* Acuerdos tomados:
-  * Acuerdo 2022-02-01: Integración de sierrezuela-2 con sierrezuela-1. Integración de los módulos autenticación y cabina
+* Asistentes: Adriana León Gómez, Alejandro Sanabria Cabeza, Fernando González García, Jorge Ruiz-Henestrosa Ruiz, Iván Romero Costa* Acuerdos tomados:
+  * Acuerdo 2022-02-01: Preparación para la integración con sierrezuela-1
 
 
 ## ACTA 2022-03
@@ -82,9 +80,3 @@
 * Acuerdos tomados:
   * Acuerdo 2022-03-01: Despliegue de la aplicación usando la herramienta GitHub Actions
   * Acuerdo 2022-03-02: Despliegue mediante máquina virtual de la aplicación usando Vagrant
-
-## ACTA 2022-04
-* Asistentes: Siamion Danko, Servando Figueroa Gómez, Luis Pardo López, Javier Ramos Arrondo, Francisco Javier Rodríguez Elena, Adriana León Gómez, Alejandro Sanabria Cabeza, Fernando González García, Jorge Ruiz-Henestrosa Ruiz, Iván Romero Costa, María García Cáceres, Jesús Roldán Cadena, Raúl Parrado Gordón, Lucía Torres Gómez
-* Acuerdos tomados:
-  * Acuerdo 2022-04-01: Despliegue de la aplicación usando la herramienta GitHub Actions
-  * Acuerdo 2022-04-02: Despliegue mediante máquina virtual de la aplicación usando Vagrant

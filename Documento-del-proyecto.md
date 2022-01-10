@@ -4,6 +4,7 @@
 * Curso escolar: 2021/2022
 * Asignatura: Evolución y gestión de la configuración
 
+## Indicadores del proyecto
 
 Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Incremento |
 ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |  ------------- | 
